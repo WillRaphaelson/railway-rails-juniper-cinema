@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <title><%= content_for(:title) || "Juniper Cinema" %></title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#211b19">
+    <meta name="description" content="Film listings and showtimes for Juniper Cinema, a fictional independent cinema.">
+    <%= stylesheet_link_tag "application" %>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="shell masthead">
+        <%= link_to "Juniper Cinema", root_path, class: "wordmark" %>
+        <nav aria-label="Main navigation"><%= link_to "Showtimes", showtimes_path %></nav>
+      </div>
+    </header>
+    <main class="shell"><%= yield %></main>
+  </body>
+</html>

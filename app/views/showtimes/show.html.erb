@@ -1,0 +1,19 @@
+<% content_for :title, "#{@film.fetch(:title)} · Juniper Cinema" %>
+<article class="detail">
+  <%= link_to "← Back to showtimes", showtimes_path, class: "back" %>
+  <div class="detail-grid">
+    <%= image_tag "stills/#{@film.fetch(:slug)}.webp", alt: @film.fetch(:still_alt), width: 1200, height: 900 %>
+    <div>
+      <p class="date"><%= @film.fetch(:genre) %> · <%= @film.fetch(:runtime) %></p>
+      <h1><%= @film.fetch(:title) %></h1>
+      <p class="synopsis"><%= @film.fetch(:summary) %></p>
+      <h2 class="list-date">Screenings</h2>
+      <dl class="detail-times">
+        <% @film.fetch(:times).each do |day, times| %>
+          <dt><%= Program::DAYS.fetch(day).join(", ") %></dt>
+          <dd><%= times.map { |time| screening_time(time) }.join(" · ") %></dd>
+        <% end %>
+      </dl>
+    </div>
+  </div>
+</article>

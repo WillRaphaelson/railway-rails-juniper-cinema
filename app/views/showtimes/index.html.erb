@@ -1,0 +1,34 @@
+<% content_for :title, "Showtimes · Juniper Cinema" %>
+<section class="intro">
+  <p class="date">Jan 8–10, 2027</p>
+  <h1>Now showing</h1>
+  <p>Three films at Juniper Cinema this weekend.</p>
+</section>
+
+<%= form_with url: showtimes_path, method: :get, class: "filters" do |form| %>
+  <div class="field">
+    <%= form.label :day, "Screening day" %>
+    <%= form.select :day, Program::DAYS.map { |key, (day, date)| ["#{day}, #{date}", key] }, selected: @day %>
+  </div>
+  <%= form.submit "Show screenings", class: "submit" %>
+<% end %>
+
+<section aria-label="Films and times">
+  <h2 class="list-date"><%= Program::DAYS.fetch(@day).join(", ") %></h2>
+  <ul class="films">
+    <% @listings.each do |film, times| %>
+      <li class="film">
+        <%= link_to film_path(film.fetch(:slug)), class: "film-link" do %>
+          <%= image_tag "stills/#{film.fetch(:slug)}.webp", alt: "", width: 1200, height: 900 %>
+          <h3><%= film.fetch(:title) %></h3>
+        <% end %>
+        <p class="film-meta"><%= film.fetch(:genre) %> · <%= film.fetch(:runtime) %></p>
+        <ul class="times" aria-label="<%= film.fetch(:title) %> screening times">
+          <% times.each do |time| %>
+            <li><time datetime="<%= time %>"><%= screening_time(time) %></time></li>
+          <% end %>
+        </ul>
+      </li>
+    <% end %>
+  </ul>
+</section>
