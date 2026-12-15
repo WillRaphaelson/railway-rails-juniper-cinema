@@ -1,8 +1,11 @@
 class ShowtimesController < ApplicationController
   def index
     @day = Program::DAYS.key?(params[:day]) ? params[:day] : Program::DAYS.keys.first
-    @listings = Program::FILMS.map do |film|
-      [film, film.fetch(:times).fetch(@day)]
+    @matinees_only = params[:matinees] == "1"
+    @listings = Program::FILMS.filter_map do |film|
+      times = film.fetch(:times).fetch(@day)
+      times = times.select { |time| time < "17:00" } if @matinees_only
+      [film, times] unless times.empty?
     end
   end
 
