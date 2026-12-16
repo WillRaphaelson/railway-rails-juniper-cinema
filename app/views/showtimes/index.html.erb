@@ -10,11 +10,16 @@
     <%= form.label :day, "Screening day" %>
     <%= form.select :day, Program::DAYS.map { |key, (day, date)| ["#{day}, #{date}", key] }, selected: @day %>
   </div>
+  <%= form.label :matinees, class: "filter-check" do %>
+    <%= form.check_box :matinees, { checked: @matinees_only, include_hidden: false }, "1" %>
+    Matinees only
+  <% end %>
   <%= form.submit "Show screenings", class: "submit" %>
 <% end %>
 
 <section aria-label="Films and times">
   <h2 class="list-date"><%= Program::DAYS.fetch(@day).join(", ") %></h2>
+  <% if @listings.empty? %><p>No screenings match these filters.</p><% end %>
   <ul class="films">
     <% @listings.each do |film, times| %>
       <li class="film">
